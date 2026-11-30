@@ -12,6 +12,7 @@ M.servers = {
   sqlls = {},
   meson = {},
   mesonlsp = {},
+  prisma = {},
   -- ts_ls = {},
   bashls = {},
   eslint = {},
