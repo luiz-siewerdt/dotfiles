@@ -16,9 +16,7 @@ hl.on("hyprland.start", function()
   -- Environment
   hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
   hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-
-  -- Startup terminal
-  hl.exec_cmd("kitty --class music --title ncspot -e tmux new-session -A -s ncspot ncspot")
+  hl.exec_cmd("/usr/bin/gnome-keyring-daemon --start --components=pkcs11,secrets,ssh")
 
   -- Polkit
   hl.exec_cmd(lock) -- Troque por scriptsDir .. "/Polkit.sh" se necessário
@@ -47,4 +45,5 @@ hl.on("hyprland.start", function()
   -- Cursor
   hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme BreezeX-RosePine-Linux")
   hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-size 28")
+  hl.exec_cmd("systemctl --user enable --now opentabletdriver")
 end)
