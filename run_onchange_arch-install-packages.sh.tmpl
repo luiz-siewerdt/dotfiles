@@ -1,0 +1,31 @@
+{{- if and (eq .chezmoi.os "linux") (eq (get (default dict .chezmoi.osRelease) "id") "arch") -}}
+#!/bin/bash
+set -euo pipefail
+
+pacman_packages=(
+{{- range .packages.arch.pacman }}
+  {{ . | quote }}
+{{- end }}
+)
+
+aur_packages=(
+{{- range .packages.arch.yay }}
+  {{ . | quote }}
+{{- end }}
+)
+
+sudo pacman -Syu --needed -- "${pacman_packages[@]}"
+
+if (( ${#aur_packages[@]} == 0 )); then
+  exit 0
+fi
+
+if ! command -v yay >/dev/null; then
+  build_dir=$(mktemp -d)
+  trap 'rm -r -- "$build_dir"' EXIT
+  git clone --depth 1 https://aur.archlinux.org/yay.git "$build_dir/yay"
+  (cd "$build_dir/yay" && makepkg -si --needed)
+fi
+
+yay -S --needed -- "${aur_packages[@]}"
+{{ end -}}

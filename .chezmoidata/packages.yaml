@@ -1,0 +1,102 @@
+# Sessão Hyprland (hyprland.lua), Waybar, Quickshell, Zsh, Neovim e programas chamados por eles.
+# Pressupõe o pacote base do Arch Linux. base-devel é usado para compilar pacotes do AUR.
+# awww substitui swww. A inicialização e alguns atalhos ainda chamam os comandos antigos.
+# Refresh.sh ainda chama ags, que não é iniciado pela sessão Lua.
+# Plugins do Oh My Zsh vêm de .chezmoiexternal.yaml. TPM e Mason têm instalação própria.
+# Apps chamados via Flatpak e a fonte Electroharmonix precisam de instalação à parte.
+packages:
+  arch:
+    pacman:
+      - alsa-plugins
+      - alsa-utils
+      - awww
+      - base-devel
+      - brightnessctl
+      - chezmoi
+      - cliphist
+      - curl
+      - dbus
+      - dotnet-sdk
+      - eza
+      - fastfetch
+      - fd
+      - firefox
+      - flatpak
+      - foot
+      - fzf
+      - git
+      - glib2
+      - gnome-keyring
+      - grim
+      - gsettings-desktop-schemas
+      - hypridle
+      - hyprland
+      - hyprlock
+      - imagemagick
+      - jq
+      - kitty
+      - lazygit
+      - libnotify
+      - libpulse
+      - mediainfo
+      - mpv
+      - ncspot
+      - neovim
+      - network-manager-applet
+      - networkmanager
+      - nodejs
+      - npm
+      - openrgb
+      - pamixer
+      - papirus-icon-theme
+      - pavucontrol
+      - perl-image-exiftool
+      - pipewire
+      - pipewire-pulse
+      - playerctl
+      - psmisc
+      - python
+      - python-pip
+      - qt6-5compat
+      - qt5ct
+      - qt6ct
+      - ripgrep
+      - rofi
+      - slurp
+      - sox
+      - stylua
+      - swappy
+      - swaync
+      - thunderbird
+      - tmux
+      - tree-sitter-cli
+      - ttf-bigblueterminal-nerd
+      - ttf-fira-code
+      - ttf-jetbrains-mono-nerd
+      - ttf-liberation
+      - ttf-meslo-nerd
+      - udiskie
+      - unarchiver
+      - unzip
+      - upower
+      - waybar
+      - wireplumber
+      - wl-clipboard
+      - xdg-desktop-portal-hyprland
+      - xdg-user-dirs
+      - xdg-utils
+      - yazi
+      - zoxide
+      - zsh
+    yay:
+      - eww
+      - mpvpaper
+      - opentabletdriver
+      - pyprland
+      - quickshell-git
+      - rose-pine-cursor
+      - rose-pine-hyprcursor
+      - vesktop-git
+      - wallust
+      - yay
+      - zsh-theme-powerlevel10k-git
