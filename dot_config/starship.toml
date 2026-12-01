@@ -1,0 +1,78 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+[╭──](bold blue)\
+[$os](bold white)\
+[ $directory](bold blue)\
+$git_branch\
+$git_state\
+$git_status
+[╰─](bold blue)[>](bold green) 
+"""
+
+right_format = "$time"
+
+[directory]
+style = "bold blue"
+format = "[$path]($style)"
+truncation_length = 6
+truncation_symbol = "…/"
+
+# [directory.substitutions]
+# "Documents" = "󰈙 "
+# "Downloads" = " "
+# "Music" = " "
+# "Pictures" = " "
+# "~" = "󰋜 "
+
+[git_branch]
+symbol = " "
+style = "bold green"
+format = '[ $symbol $branch ]($style)'
+
+[git_status]
+style = "bold green"
+format = '[@$all_status$ahead_behind]($style)'
+
+[git_state]
+style = "bold blue"
+rebase = '[󰋅 PICKING](bold red)'
+merge = '[ MERGING](bold red)'
+revert = '[ REVERTING](bold red)'
+cherry_pick = '[ CHERRY-PICKING](bold red)'
+format = '[\($state( $progress_current of $progress_total)\)]($style) '
+
+
+[time]
+disabled = false
+time_format = "%R" # Hour:Minute Format
+style = "bold yellow"
+format = '[  $time ]($style)'
+
+[os]
+format = "[ $symbol ]($style)"
+disabled = false
+
+[os.symbols]
+Windows = "󰍲"
+Ubuntu = "󰕈"
+SUSE = ""
+Raspbian = "󰐿"
+Mint = "󰣭"
+Macos = "󰀵"
+Manjaro = ""
+Linux = "󰌽"
+Gentoo = "󰣨"
+Fedora = "󰣛"
+Alpine = ""
+Amazon = ""
+Android = ""
+AOSC = ""
+Arch = "󰣇"
+Artix = "󰣇"
+EndeavourOS = ""
+CentOS = ""
+Debian = "󰣚"
+Redhat = "󱄛"
+RedHatEnterprise = "󱄛"
+Pop = ""
